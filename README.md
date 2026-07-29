@@ -103,3 +103,4 @@ java21-typescript-starter/
 4. 프론트 API 클라이언트 자동 생성(OpenAPI Generator) 도입
 5. Dockerfile 및 CI/CD 추가
 # palette-red
+# palette-red
