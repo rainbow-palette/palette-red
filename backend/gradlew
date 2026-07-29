@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+set -eu
+
+GRADLE_VERSION="8.14.3"
+CACHE_DIR="${HOME}/.gradle/custom-wrapper/gradle-${GRADLE_VERSION}"
+DIST_DIR="${CACHE_DIR}/gradle-${GRADLE_VERSION}"
+ZIP_FILE="${CACHE_DIR}/gradle-${GRADLE_VERSION}-bin.zip"
+
+if [ ! -x "${DIST_DIR}/bin/gradle" ]; then
+  mkdir -p "${CACHE_DIR}"
+  echo "Gradle ${GRADLE_VERSION}을 최초 1회 내려받습니다."
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -o "${ZIP_FILE}"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "${ZIP_FILE}" "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
+  else
+    echo "curl 또는 wget이 필요합니다." >&2
+    exit 1
+  fi
+  unzip -q "${ZIP_FILE}" -d "${CACHE_DIR}"
+fi
+
+exec "${DIST_DIR}/bin/gradle" "$@"
